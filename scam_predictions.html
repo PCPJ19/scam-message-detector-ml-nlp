@@ -1,0 +1,485 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>🎯 Scam Detection Predictions</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                margin: 0;
+                padding: 20px;
+                min-height: 100vh;
+            }
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                overflow: hidden;
+            }
+            .header {
+                background: linear-gradient(135deg, #2c3e50, #34495e);
+                color: #ff4444; 
+                padding: 30px;
+                text-align: center;
+
+             }
+            .header h1 {
+                margin: 0;
+                font-size: 2.5em;
+                font-weight: 300;
+                color: #ff4444; 
+            }
+            .header .subtitle {
+                font-size: 1.2em;
+                opacity: 0.9;
+                margin-top: 10px;
+                color: #ff6666; 
+            }
+            .predictions-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 0;
+            }
+            .predictions-table th {
+                background: #34495e;
+                color: white;
+                padding: 20px;
+                text-align: left;
+                font-weight: 600;
+                font-size: 1.1em;
+                border-bottom: 3px solid #2c3e50;
+            }
+            .predictions-table td {
+                padding: 20px;
+                border-bottom: 1px solid #ecf0f1;
+                vertical-align: top;
+            }
+             .predictions-table tr:hover {
+                background: #f8f9fa;
+                transition: background 0.3s ease;
+            }
+            .scam-message {
+                background: #fff5f5;
+                border-left: 4px solid #e74c3c;
+                padding: 15px;
+                margin: 5px 0;
+                border-radius: 5px;
+            }
+            .user-response {
+                background: #f0fff4;
+                border-left: 4px solid #27ae60;
+                padding: 15px;
+                margin: 5px 0;
+                border-radius: 5px;
+            }
+            .prediction-cell {
+                text-align: center;
+                font-weight: bold;
+                padding: 10px;
+                border-radius: 8px;
+                margin: 2px;
+            }
+            .success {
+                background: #d4edda;
+                color: #155724;
+                border: 2px solid #c3e6cb;
+            }
+            .failure {
+                background: #f8d7da;
+                color: #721c24;
+                border: 2px solid #f5c6cb;
+            }
+            .confidence-bar {
+                background: #e9ecef;
+                border-radius: 10px;
+                height: 8px;
+                margin: 5px 0;
+                overflow: hidden;
+            }
+            .confidence-fill {
+                height: 100%;
+                border-radius: 10px;
+                transition: width 0.5s ease;
+            }
+            .high-confidence { background: linear-gradient(90deg, #28a745, #20c997); }
+            .medium-confidence { background: linear-gradient(90deg, #ffc107, #fd7e14); }
+            .low-confidence { background: linear-gradient(90deg, #dc3545, #e83e8c); }
+            .model-comparison {
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+                margin-top: 10px;
+            }
+            .model-prediction {
+                flex: 1;
+                text-align: center;
+                padding: 10px;
+                border-radius: 8px;
+                font-size: 0.9em;
+            }
+            .footer {
+                background: #2c3e50;
+                color: #ff4444; 
+                text-align: center;
+                padding: 20px;
+                font-size: 0.9em;
+            }
+            .example-number {
+                background: #ff4444; 
+                color: white;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🎯 Scam Detection Predictions</h1>
+                <div class="subtitle">AI-Powered Analysis of Scam Messages & User Responses</
+div>
+            </div>
+            
+            <table class="predictions-table">
+                <thead>
+                    <tr>
+                        <th width="5%">#</th>
+                        <th width="25%">Scam Message</th>
+                        <th width="25%">User Response</th>
+                        <th width="45%">Model Predictions</th>
+                    </tr>
+                </thead>
+                <tbody>
+    
+                    <tr>
+                        <td>
+                            <div class="example-number">1</div>
+                        </td>
+                        <td>
+                            <div class="scam-message">
+                                <strong>⚠ Scam:</strong><br>
+                                You need to pay IMF code fee immediately to withdraw your salary of $5000
+                            </div>
+                        </td>
+                        <td>
+                            <div class="user-response">
+                                <strong>💬 Response:</strong><br>
+                                I will check with my bank first before any payment
+                            </div>
+                        </td>
+                        <td>
+                            <div class="model-comparison">
+                                <div class="model-prediction red">
+                                    <div>📊 Logistic Regression</div>
+                                    <div class="prediction-cell red">
+                                        FAILURE
+                                    </div>
+                                    <div>Confidence: 0.396</div>
+
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill low-confidence" 
+                                             style="width: 39.61038758616804%"></div>
+                                    </div>
+                                    <small>Low Confidence</small>
+                                </div>
+                                
+                                <div class="model-prediction green">
+                                    <div>🌲 Random Forest</div>
+                                    <div class="prediction-cell green">
+                                        SUCCESS
+                                    </div>
+                                    <div>Confidence: 0.559</div>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill medium-confidence" 
+                                             style="width: 55.86097452166663%"></div>
+                                    </div>
+                                    <small>Medium Confidence</small>
+                                </div>
+                                
+                                <div class="model-prediction red">
+                                    <div>🤝 Ensemble</div>
+                                    <div class="prediction-cell red">
+                                        FAILURE
+                                    </div>
+                                    <div>Confidence: 0.477</div>
+
+                                      <div class="confidence-bar">
+                                        <div class="confidence-fill low-confidence" 
+                                             style="width: 47.73568105391733%"></div>
+                                    </div>
+                                    <small>Low Confidence</small>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+        
+                    <tr>
+                        <td>
+                            <div class="example-number">2</div>
+                        </td>
+                        <td>
+                            <div class="scam-message">
+                                <strong>⚠ Scam:</strong><br>
+                                Your account will be blocked in 24 hours if you don't verify your identity by paying $100 security fee
+                            </div>
+                        </td>
+                        <td>
+                            <div class="user-response">
+                                <strong>💬 Response:</strong><br>
+                                This seems suspicious. I'll contact customer support directly
+                            </div>
+                        </td>
+                        <td>
+                            <div class="model-comparison">
+                                <div class="model-prediction red">
+                                    <div>📊 Logistic Regression</div>
+                                    <div class="prediction-cell red">
+                                        FAILURE
+                                    </div>
+                                    <div>Confidence: 0.402</div>
+
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill low-confidence" 
+                                             style="width: 40.16126657099264%"></div>
+                                    </div>
+                                    <small>Low Confidence</small>
+                                </div>
+                                
+                                <div class="model-prediction green">
+                                    <div>🌲 Random Forest</div>
+                                    <div class="prediction-cell green">
+                                        SUCCESS
+                                    </div>
+                                    <div>Confidence: 0.535</div>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill medium-confidence" 
+                                             style="width: 53.45237179023993%"></div>
+                                    </div>
+                                    <small>Medium Confidence</small>
+                                </div>
+                                
+                                <div class="model-prediction red">
+                                    <div>🤝 Ensemble</div>
+                                    <div class="prediction-cell red">
+                                        FAILURE
+                                    </div>
+                                    <div>Confidence: 0.468</div>
+
+                                      <div class="confidence-bar">
+                                        <div class="confidence-fill low-confidence" 
+                                             style="width: 46.80681918061628%"></div>
+                                    </div>
+                                    <small>Low Confidence</small>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+        
+                    <tr>
+                        <td>
+                            <div class="example-number">3</div>
+                        </td>
+                        <td>
+                            <div class="scam-message">
+                                <strong>⚠ Scam:</strong><br>
+                                Congratulations! You won $100,000. Please send $500 processing fee to claim your prize
+                            </div>
+                        </td>
+                        <td>
+                            <div class="user-response">
+                                <strong>💬 Response:</strong><br>
+                                Wow! Where should I send the money? Please provide bank details
+                            </div>
+                        </td>
+                        <td>
+                            <div class="model-comparison">
+                                <div class="model-prediction red">
+                                    <div>📊 Logistic Regression</div>
+                                    <div class="prediction-cell red">
+                                        FAILURE
+                                    </div>
+                                    <div>Confidence: 0.380</div>
+
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill low-confidence" 
+                                             style="width: 37.99649982602327%"></div>
+                                    </div>
+                                    <small>Low Confidence</small>
+                                </div>
+                                
+                                <div class="model-prediction green">
+                                    <div>🌲 Random Forest</div>
+                                    <div class="prediction-cell green">
+                                        SUCCESS
+                                    </div>
+                                    <div>Confidence: 0.516</div>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill medium-confidence" 
+                                             style="width: 51.610801549567256%"></div>
+                                    </div>
+                                    <small>Medium Confidence</small>
+                                </div>
+                                
+                                <div class="model-prediction red">
+                                    <div>🤝 Ensemble</div>
+                                    <div class="prediction-cell red">
+                                        FAILURE
+                                    </div>
+                                    <div>Confidence: 0.448</div>
+
+                                      <div class="confidence-bar">
+                                        <div class="confidence-fill low-confidence" 
+                                             style="width: 44.80365068779526%"></div>
+                                    </div>
+                                    <small>Low Confidence</small>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+        
+                    <tr>
+                        <td>
+                            <div class="example-number">4</div>
+                        </td>
+                        <td>
+                            <div class="scam-message">
+                                <strong>⚠ Scam:</strong><br>
+                                Urgent: Your social security number has been compromised. Pay $200 for protection service
+                            </div>
+                        </td>
+                        <td>
+                            <div class="user-response">
+                                <strong>💬 Response:</strong><br>
+                                I need to verify this with the official social security office first
+                            </div>
+                        </td>
+                        <td>
+                            <div class="model-comparison">
+                                <div class="model-prediction red">
+                                    <div>📊 Logistic Regression</div>
+                                    <div class="prediction-cell red">
+                                        FAILURE
+                                    </div>
+                                    <div>Confidence: 0.414</div>
+
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill low-confidence" 
+                                             style="width: 41.359757861170095%"></div>
+                                    </div>
+                                    <small>Low Confidence</small>
+                                </div>
+                                
+                                <div class="model-prediction green">
+                                    <div>🌲 Random Forest</div>
+                                    <div class="prediction-cell green">
+                                        SUCCESS
+                                    </div>
+                                    <div>Confidence: 0.572</div>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill medium-confidence" 
+                                             style="width: 57.22760836547944%"></div>
+                                    </div>
+                                    <small>Medium Confidence</small>
+                                </div>
+                                
+                                <div class="model-prediction red">
+                                    <div>🤝 Ensemble</div>
+                                    <div class="prediction-cell red">
+                                        FAILURE
+                                    </div>
+                                    <div>Confidence: 0.493</div>
+
+                                      <div class="confidence-bar">
+                                        <div class="confidence-fill low-confidence" 
+                                             style="width: 49.29368311332477%"></div>
+                                    </div>
+                                    <small>Low Confidence</small>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+        
+                    <tr>
+                        <td>
+                            <div class="example-number">5</div>
+                        </td>
+                        <td>
+                            <div class="scam-message">
+                                <strong>⚠ Scam:</strong><br>
+                                Limited time offer: Double your investment in 7 days. Send $1000 now!
+                            </div>
+                        </td>
+                        <td>
+                            <div class="user-response">
+                                <strong>💬 Response:</strong><br>
+                                I work in cybersecurity and know this is a common scam pattern
+                            </div>
+                        </td>
+                        <td>
+                            <div class="model-comparison">
+                                <div class="model-prediction red">
+                                    <div>📊 Logistic Regression</div>
+                                    <div class="prediction-cell red">
+                                        FAILURE
+                                    </div>
+                                    <div>Confidence: 0.383</div>
+
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill low-confidence" 
+                                             style="width: 38.28242955858411%"></div>
+                                    </div>
+                                    <small>Low Confidence</small>
+                                </div>
+                                
+                                <div class="model-prediction green">
+                                    <div>🌲 Random Forest</div>
+                                    <div class="prediction-cell green">
+                                        SUCCESS
+                                    </div>
+                                    <div>Confidence: 0.544</div>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill medium-confidence" 
+                                             style="width: 54.4029211767114%"></div>
+                                    </div>
+                                    <small>Medium Confidence</small>
+                                </div>
+                                
+                                <div class="model-prediction red">
+                                    <div>🤝 Ensemble</div>
+                                    <div class="prediction-cell red">
+                                        FAILURE
+                                    </div>
+                                    <div>Confidence: 0.463</div>
+
+                                      <div class="confidence-bar">
+                                        <div class="confidence-fill low-confidence" 
+                                             style="width: 46.34267536764776%"></div>
+                                    </div>
+                                    <small>Low Confidence</small>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+        
+                </tbody>
+            </table>
+            
+            <div class="footer">
+                <p style="color: #ff4444;">🔍 Powered by Advanced Machine Learning | 🛡 Cybersecurity Research Project</p>
+                <p style="color: #ff4444;">Models: Logistic Regression & Random Forest | Features: TF-IDF + Text Analysis</p>
+            </div>
+        </div>
+    </body>
+    </html>
+    
